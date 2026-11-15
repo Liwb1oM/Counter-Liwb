@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Counter-Liwb · Реєстрація в команді</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <main class="wrap">
+      <div class="top">
+        <button class="theme" id="theme" type="button" aria-label="Змінити тему">🌙</button>
+      </div>
+
+      <header class="hero">
+        <svg viewBox="300 210 400 260" role="img" aria-label="Counter-Liwb">
+          <path d="M470 245H360L330 275V415L360 445H470" fill="none" stroke="var(--text)" stroke-width="16"/>
+          <path d="M520 225V445H680" fill="none" stroke="var(--gold)" stroke-width="16"/>
+          <path d="M560 384L619 325" stroke="var(--gold)" stroke-width="14"/>
+        </svg>
+        <p class="brand">Counter-Liwb</p>
+        <div class="sub">IT Studio</div>
+      </header>
+
+      <h1>Вхід до нової компанії</h1>
+      <p class="lead">
+        Заповни форму, щоб завершити реєстрацію та отримати доступ до внутрішніх систем.
+      </p>
+
+      <!-- Індикатор показує, скільки обов’язкових полів уже заповнено. -->
+      <div class="progress">
+        <div class="bar"><i id="fill"></i></div>
+        <div class="pl" id="pl">0% заповнено</div>
+      </div>
+
+      <form id="form" novalidate>
+        <input type="hidden" name="access_key" value="52ee5da0-dc9d-4763-9bef-536cbe600e24">
+        <input type="hidden" name="subject" value="Нова заявка · Counter-Liwb">
+        <!-- Приховане поле-пастка допомагає відсіювати спам через Web3Forms. -->
+        <input type="checkbox" name="botcheck" style="display: none" tabindex="-1" autocomplete="off">
+
+        <div class="f">
+          <label class="t" for="name">🧑 Прізвище, ім’я, по батькові *</label>
+          <input type="text" id="name" name="fullname" maxlength="80" autocomplete="name" required>
+          <div class="cnt"><span id="nc">0</span> / 80</div>
+        </div>
+
+        <div class="f">
+          <label class="t" for="email">✉️ Email *</label>
+          <input type="email" id="email" name="email" autocomplete="email" required>
+        </div>
+
+        <div class="f">
+          <label class="t" for="gh">🐙 GitHub профіль</label>
+          <input type="text" id="gh" name="github" placeholder="github.com/username">
+          <div class="hint">Щоб ми могли ознайомитися з твоїми проєктами</div>
+        </div>
+
+        <div class="f">
+          <p class="t" id="dirs-label">🧭 Напрямки * <span class="hint">(можна кілька)</span></p>
+          <div class="chips" id="dirs" role="group" aria-labelledby="dirs-label" aria-required="true"></div>
+        </div>
+
+        <div class="f">
+          <p class="t" id="techs-label">🛠️ Технології та мови * <span class="hint">(можна кілька)</span></p>
+          <div class="chips" id="techs" role="group" aria-labelledby="techs-label" aria-required="true"></div>
+        </div>
+
+        <div class="f">
+          <label class="t" for="lvl">📈 Рівень *</label>
+          <select id="lvl" name="level" required>
+            <option value="">Обери рівень</option>
+            <option>Ще студент</option>
+            <option>Junior</option>
+            <option>Middle</option>
+            <option>Senior</option>
+          </select>
+        </div>
+
+        <div class="f">
+          <label class="t" for="why">💬 Чому ти хочеш приєднатися до Counter-Liwb?</label>
+          <textarea id="why" name="why"></textarea>
+        </div>
+
+        <div class="f">
+          <label class="t" for="want">🎯 Що хочеш отримати від цієї роботи?</label>
+          <textarea id="want" name="want"></textarea>
+        </div>
+
+        <div class="f">
+          <label class="chk">
+            <input type="checkbox" id="agree" name="consent" value="Так" required>
+            <span>
+              Я погоджуюсь на обробку моїх персональних даних компанією Counter-Liwb
+              відповідно до політики конфіденційності.
+            </span>
+          </label>
+        </div>
+
+        <button class="go" type="submit" id="send">Завершити реєстрацію</button>
+        <p id="errmsg"></p>
+      </form>
+
+      <div class="ok" id="ok">
+        <b>Дякуємо! ✓</b>
+        Заявку отримано. Ми зв’яжемося з тобою найближчим часом.
+      </div>
+
+      <footer class="links">
+        <a href="https://t.me/LiwbStudio">💬 Наша група</a>
+        <a href="https://t.me/L1WBBot">🤖 Бот</a>
+        <a href="https://t.me/Liwb1oM">✉️ Проблеми з поштою? Напиши нам особисто</a>
+      </footer>
+    </main>
+
+  </body>
+</html>
